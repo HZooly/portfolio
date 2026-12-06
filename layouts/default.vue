@@ -1,7 +1,10 @@
 <template>
-  <div class="container mx-auto md:px-0 px-4">
+  <div>
+    <a class="skip" href="#main">{{ $t('skip') }}</a>
     <AppHeader />
-    <slot />
+    <main id="main">
+      <slot />
+    </main>
     <AppFooter />
   </div>
 </template>

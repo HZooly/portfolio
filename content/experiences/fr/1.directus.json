@@ -4,6 +4,10 @@
   "large": true,
   "theme": "directus",
   "role": "Développeur Frontend",
-  "link": "https://directus.io",
-  "description": "Développement Vue.js & Nuxt sur les produits Directus."
+  "link": "https://directus.com",
+  "description": "Développement frontend Vue.js sur les produits {Directus} et {Monospace}.",
+  "links": {
+    "Directus": "https://directus.com",
+    "Monospace": "https://monospace.io"
+  }
 }

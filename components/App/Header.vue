@@ -1,14 +1,16 @@
 <i18n lang="json">
   {
     "en": {
-      "projects": "Projects",
-      "experiences": "Experiences",
-      "contact": "Contact"
+      "projects": "Work",
+      "experiences": "Experience",
+      "contact": "Get in touch",
+      "home": "Hugo Torzuoli, home"
     },
     "fr": {
       "projects": "Réalisations",
       "experiences": "Expériences",
-      "contact": "Contact"
+      "contact": "Me contacter",
+      "home": "Hugo Torzuoli, accueil"
     }
   }
 </i18n>
@@ -22,41 +24,26 @@ const availableLocales = computed(() => {
 </script>
 
 <template>
-  <div class="py-6 flex justify-between">
-    <h1 class="font-bold uppercase tracking-wider text-lg">
-      <nuxt-link to="/">
-        Zooly
+  <header class="nav">
+    <div class="container nav__bar">
+      <nuxt-link to="/" class="nav__mark" :aria-label="t('home')">
+        Hugo Torzuoli
       </nuxt-link>
-    </h1>
-    <nav>
-      <ul class="space-x-8">
-        <li class="inline">
-          <a
-            v-for="l in availableLocales"
-            :key="l.code"
-            class="cursor-pointer text-gray-500 text-sm hover:underline uppercase"
-            @click="setLocale(l.code)"
-          >
-            {{ l.display }}
-          </a>
-        </li>
-        <li class="hidden sm:inline text-gray-700 text-sm hover:underline uppercase">
-          <a href="#projects">{{ t('projects') }}</a>
-        </li>
-        <li class="hidden sm:inline text-gray-700 text-sm hover:underline uppercase">
-          <a href="#experiences">{{ t('experiences') }}</a>
-        </li>
-        <li class="inline text-gray-700 text-sm hover:underline uppercase">
-          <a href="#contact">{{ t('contact') }}</a>
-        </li>
-      </ul>
-    </nav>
-  </div>
+      <nav class="nav__links">
+        <a href="#projects" class="nav__link nav__link--wide">{{ t('projects') }}</a>
+        <a href="#experiences" class="nav__link nav__link--wide">{{ t('experiences') }}</a>
+        <button
+          v-for="l in availableLocales"
+          :key="l.code"
+          type="button"
+          class="nav__link nav__lang"
+          :lang="l.code"
+          @click="setLocale(l.code)"
+        >
+          {{ l.display }}
+        </button>
+        <a href="#contact" class="btn btn--on-ink">{{ t('contact') }}</a>
+      </nav>
+    </div>
+  </header>
 </template>
-
-<style>
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 10px;
-}
-</style>
