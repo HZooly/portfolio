@@ -39,6 +39,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
         {
           rel: 'preload',
           href: '/fonts/cabinet-grotesk-800.woff2',
