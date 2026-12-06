@@ -18,7 +18,7 @@ export default defineNuxtConfig({
 
   i18n: {
     baseUrl: 'https://zooly.dev',
-    strategy: 'no_prefix',
+    strategy: 'prefix_except_default',
     defaultLocale: 'fr',
     locales: [
       {

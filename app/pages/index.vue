@@ -58,13 +58,42 @@ async function copyToClipboard() {
     copied.value = false
   }, 2000)
 }
+const SITE = 'https://zooly.dev'
+const profiles = [
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/hugotorzuoli/' },
+  { name: 'Malt', href: 'https://www.malt.fr/profile/hugotorzuoli' },
+  { name: 'GitHub', href: 'https://github.com/hzooly' },
+  { name: 'StackOverflow', href: 'https://stackoverflow.com/users/4781975/zooly' },
+]
 const title = computed(() => `Hugo Torzuoli · ${t('title')}`)
 const description = computed(() => t('description'))
-useHead({
+useSeoMeta({
   title,
-  htmlAttrs: { lang: locale },
-  meta: [
-    { name: 'description', content: description },
+  description,
+  ogType: 'profile',
+  ogSiteName: 'Hugo Torzuoli',
+  ogTitle: title,
+  ogDescription: description,
+  ogImage: `${SITE}/og.jpg`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Hugo Torzuoli',
+  twitterCard: 'summary_large_image',
+})
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: computed(() => JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        'name': 'Hugo Torzuoli',
+        'url': SITE,
+        'jobTitle': t('title'),
+        'worksFor': { '@type': 'Organization', 'name': 'Directus', 'url': 'https://directus.com' },
+        'sameAs': profiles.map(p => p.href),
+      })),
+    },
   ],
 })
 </script>
@@ -180,24 +209,10 @@ useHead({
             {{ t('elsewhere') }}
           </h3>
           <ul role="list" class="contact__links">
-            <li>
-              <NuxtLink target="_blank" href="https://www.linkedin.com/in/hugotorzuoli/">
-                LinkedIn
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink target="_blank" href="https://www.malt.fr/profile/hugotorzuoli">
-                Malt
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink target="_blank" href="https://github.com/hzooly">
-                GitHub
-              </NuxtLink>
-            </li>
-            <li>
-              <NuxtLink target="_blank" href="https://stackoverflow.com/users/4781975/zooly">
-                StackOverflow
+            <li v-for="profile of profiles" :key="profile.name">
+              <!-- rel="me" ties these profiles to this site as the same person. -->
+              <NuxtLink target="_blank" rel="me noopener" :href="profile.href">
+                {{ profile.name }}
               </NuxtLink>
             </li>
           </ul>

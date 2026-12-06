@@ -16,7 +16,9 @@
 </i18n>
 
 <script setup>
-const { t, locale, setLocale, locales } = useI18n()
+const { t, locale, locales } = useI18n()
+const localePath = useLocalePath()
+const switchLocalePath = useSwitchLocalePath()
 
 const availableLocales = computed(() => {
   return (locales.value).filter(i => i.code !== locale.value)
@@ -26,22 +28,22 @@ const availableLocales = computed(() => {
 <template>
   <header class="nav">
     <div class="container nav__bar">
-      <nuxt-link to="/" class="nav__mark" :aria-label="t('home')">
+      <nuxt-link :to="localePath('/')" class="nav__mark" :aria-label="t('home')">
         Hugo Torzuoli
       </nuxt-link>
       <nav class="nav__links">
         <a href="#projects" class="nav__link nav__link--wide">{{ t('projects') }}</a>
         <a href="#experiences" class="nav__link nav__link--wide">{{ t('experiences') }}</a>
-        <button
+        <NuxtLink
           v-for="l in availableLocales"
           :key="l.code"
-          type="button"
+          :to="switchLocalePath(l.code)"
           class="nav__link nav__lang"
           :lang="l.code"
-          @click="setLocale(l.code)"
+          :hreflang="l.code"
         >
           {{ l.display }}
-        </button>
+        </NuxtLink>
         <a href="#contact" class="btn nav__cta">{{ t('contact') }}</a>
       </nav>
     </div>
