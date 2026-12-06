@@ -1,8 +1,6 @@
 {
   "name": "PandaLab",
   "period": "2020 - 2022",
-  "large": false,
-  "theme": "pandalab",
   "role": "Fullstack Developer",
   "link": "https://www.pandalab.fr",
   "description": "Healthcare applications with Express, MongoDB, Vue.js and websocket."

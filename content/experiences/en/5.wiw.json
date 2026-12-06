@@ -1,8 +1,6 @@
 {
   "name": "The WiW",
   "period": "2017 - 2018",
-  "large": false,
-  "theme": "wiw",
   "role": "Frontend Developer",
   "link": "https://thewiw.com/",
   "description": "What is What product as frontend developer, web and mobile with AngularJS and Ionic & i18n."

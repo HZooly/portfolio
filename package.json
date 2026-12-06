@@ -1,6 +1,10 @@
 {
   "name": "nuxt-app",
+  "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -11,16 +15,12 @@
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^0.41.0",
-    "@nuxt/content": "^2.8.2",
-    "@nuxt/devtools": "latest",
-    "@nuxtjs/i18n": "^8.0.0-rc.4",
-    "@nuxtjs/tailwindcss": "^6.8.0",
-    "eslint": "^8.48.0",
-    "nuxt": "^3.12.2",
-    "typescript": "^5.2.2"
+    "@antfu/eslint-config": "^10.0.0",
+    "@nuxt/content": "^3.17.0",
+    "@nuxtjs/i18n": "^10.8.0",
+    "eslint": "^10.16.0",
+    "nuxt": "^4.7.1",
+    "typescript": "^5.9.3"
   },
-  "resolutions": {
-    "string-width": "4.2.3"
-  }
+  "dependencies": {}
 }

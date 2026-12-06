@@ -1,8 +1,6 @@
 {
   "name": "Directus",
   "period": "2024 - aujourd'hui",
-  "large": true,
-  "theme": "directus",
   "role": "Développeur Frontend",
   "link": "https://directus.com",
   "description": "Développement frontend Vue.js sur les produits {Directus} et {Monospace}.",

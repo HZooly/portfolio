@@ -1,8 +1,6 @@
 {
   "name": "Versusmind",
   "period": "2018 - 2020",
-  "large": false,
-  "theme": "versusmind",
   "role": "Développeur Fullstack",
   "link": "https://versusmind.eu/",
   "description": "Participation au développement et à la maintenance de l'application web de Dietplus, avec Java Spring Boot et Angular, multilangue i18n."

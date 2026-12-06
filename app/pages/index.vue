@@ -38,15 +38,17 @@
 <script setup>
 const { t, locale } = useI18n()
 const { data: projects } = await useAsyncData('projects', () => {
-  return queryContent('projects').find()
+  return queryCollection('projects').order('stem', 'ASC').all()
 })
 const { data: allExperiences } = await useAsyncData('experiences', () => {
-  return queryContent('experiences').find()
+  return queryCollection('experiences').order('stem', 'ASC').all()
 })
-const experiences = computed(() => (allExperiences.value || []).filter(e => e._path.startsWith(`/experiences/${locale.value}/`)))
+const experiences = computed(() => (allExperiences.value || []).filter(e => e.stem.startsWith(`experiences/${locale.value}/`)))
 // A description may name a link as {Text}; `links` maps that text to its URL.
 function withLinks(text, links = {}) {
-  return text.split(/\{([^}]+)\}/).map((part, i) => i % 2 ? { text: part, href: links[part] } : { text: part })
+  return text.split(/\{([^}]+)\}/).map((part, i) => i % 2
+    ? { text: part, href: links[part] }
+    : { text: part })
 }
 const copied = ref(false)
 async function copyToClipboard() {
@@ -101,8 +103,7 @@ useHead({
         <ul role="list" class="work__list">
           <AppProjectCard
             v-for="(project, i) of projects"
-            :key="project._id"
-            :image="project.image"
+            :key="project.id"
             :screenshot="project.screenshot"
             :link="project.website.link"
             :personal="project.personal"
@@ -134,7 +135,7 @@ useHead({
           {{ t('experiences') }}
         </h2>
         <ul role="list" class="xps__list">
-          <AppExperienceCard v-for="experience of experiences" :key="experience._id" :theme="experience.theme" :website="experience.link">
+          <AppExperienceCard v-for="experience of experiences" :key="experience.id" :website="experience.link">
             <template #name>
               {{ experience.name }}
             </template>

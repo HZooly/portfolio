@@ -1,3 +1,13 @@
+/* Reset formerly supplied by Tailwind's preflight, kept to the elements this site uses. */
+*, *::before, *::after { border: 0 solid #e5e7eb; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+a { text-decoration: inherit; }
+button { font-feature-settings: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; margin: 0; padding: 0; text-transform: none; -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+blockquote, dl, dd, hr, figure, pre { margin: 0; }
+ol, ul, menu { list-style: none; margin: 0; padding: 0; }
+img, svg, video { vertical-align: middle; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
 html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }

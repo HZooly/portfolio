@@ -15,7 +15,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     const browser = navigator.languages
       .map(l => l.slice(0, 2).toLowerCase())
       .find(l => available.includes(l))
-    const wanted = saved && available.includes(saved) ? saved : browser
+    const wanted = saved && available.includes(saved)
+      ? saved
+      : browser
 
     if (wanted && wanted !== i18n.locale.value)
       await i18n.setLocale(wanted)

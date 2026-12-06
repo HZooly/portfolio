@@ -1,17 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  ssr: true,
   devtools: { enabled: true },
 
   modules: [
-    '@nuxtjs/tailwindcss',
     '@nuxt/content',
     '@nuxtjs/i18n',
   ],
 
   content: {
     experimental: {
-      clientDB: true,
+      // Node's built-in SQLite, so no native better-sqlite3 build is needed.
+      sqliteConnector: 'native',
     },
   },
 
@@ -25,12 +24,12 @@ export default defineNuxtConfig({
       {
         code: 'fr',
         display: 'Français',
-        iso: 'fr-FR',
+        language: 'fr-FR',
       },
       {
         code: 'en',
         display: 'English',
-        iso: 'en-US',
+        language: 'en-US',
       },
     ],
     vueI18n: './i18n.config.ts',
@@ -40,11 +39,23 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [
-        { rel: 'preload', href: '/fonts/cabinet-grotesk-800.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
-        { rel: 'preload', href: '/fonts/literata-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        {
+          rel: 'preload',
+          href: '/fonts/cabinet-grotesk-800.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
+        },
+        {
+          rel: 'preload',
+          href: '/fonts/literata-latin-var.woff2',
+          as: 'font',
+          type: 'font/woff2',
+          crossorigin: '',
+        },
       ],
     },
   },
 
-  compatibilityDate: '2024-12-24',
+  compatibilityDate: '2026-12-06',
 })

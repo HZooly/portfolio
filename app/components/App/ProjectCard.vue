@@ -15,7 +15,6 @@
 
 <script setup>
 const props = defineProps({
-  image: String,
   screenshot: String,
   link: String,
   alt: String,
@@ -29,7 +28,7 @@ const { t } = useI18n()
   <li class="pull" :class="{ 'pull--lead': props.lead }">
     <figure class="pull__shot">
       <img
-        :src="props.screenshot || props.image"
+        :src="props.screenshot"
         :alt="props.alt"
         width="2000"
         height="1250"

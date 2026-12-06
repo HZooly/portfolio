@@ -1,7 +1,5 @@
 <script setup>
-// `theme` is still accepted so the content files keep working; the redesign no longer paints each employer in its own colours.
 defineProps({
-  theme: String,
   website: String,
 })
 </script>
