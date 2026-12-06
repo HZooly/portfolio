@@ -1,12 +1,3 @@
-/* Hallmark · shape: Showcase-led portfolio (draw 28ae55; swapped from Narrative Workflow, the page has no real process to stage) · genre: editorial · theme: Riso (deal 2/3, seed freelance-frontend-engineer-portfolio-6c44·66588736·2026-12-06·r1) · redesign: full · job: hire
- * hero: Ledge, the head resting at the base of a coral field just taller than the head · nav: edge-aligned on the stock (swapped from search-led, nothing to search) · footer: colophon, one line under a navy hairline · imagery: screenshots 3 (capture.mjs), true colour, no photographs · signature: the lead site capture printed over a coral drum plate, the other two pulled beside it
- * axes: light/grotesk-heavy/chromatic-coral · posture: committed · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, the material is the print studio's, not the developer's; the real captures carry the specifics and the coral stays on fills and the one action */
-/* Hallmark · waive 38iii · one word, "frontend", prints in both drums in the hero head only · the Riso theme names the misregistered word as its signature, once a page */
-/* Hallmark · waive 77 · the contact close is one address on a coral sheet with its copy action and four profile links · a band of one line and an action, once on this page */
-/* Hallmark · dismissed 28a · the lead capture now shows on the first screen, so it loads eagerly at high priority; the two lazy captures sit below the fold */
-/* Hallmark · dismissed 23 · the coral plate behind the lead capture shows only as a 14px edge under it; the posture is committed and the plate is the drum, not a field */
-/* Hallmark · dropped 34ms · the figure was the Nuxt devtools overlay in the before shot, not page content */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./base.css");
@@ -20,11 +11,9 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
 
 .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
 
-/* a way past the nav */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 
-/* controls: one coral fill, one navy outline; pressed, the sheet lands 1px down and right */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1.5px solid var(--color-ink); border-radius: var(--radius-card); background: transparent; color: var(--color-ink); font: var(--display-weight) 0.9375rem/1 var(--font-display); letter-spacing: 0; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-paper-2); }
 .btn:active { transform: translate(1px, 1px); }
@@ -34,13 +23,11 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
 .btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
 @media (prefers-reduced-motion: reduce) { .btn { transition: background-color var(--dur-short) linear; } .btn:active { transform: none; } }
 
-/* grain where the ink skips: fills and bands only, never under running text */
 .grained { position: relative; isolation: isolate; }
 .grained::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--texture-opacity); background-size: 200px 200px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
 .grained > * { position: relative; z-index: 2; }
 
-/* the one word a hair out of register */
 .misreg { position: relative; display: inline-block; isolation: isolate; }
 .misreg::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; z-index: -1; white-space: nowrap; pointer-events: none; color: var(--color-accent); transform: translate(2px, 3px); }
 @media (prefers-reduced-motion: no-preference) {
@@ -48,7 +35,6 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
   @keyframes settle { from { transform: translate(0, 0); } to { transform: translate(2px, 3px); } }
 }
 
-/* nav: edge-aligned on the stock */
 .nav { background: var(--color-paper); border-bottom: 1.5px solid var(--color-ink); }
 .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 64px; }
 .nav__mark { font: var(--display-weight) var(--text-lg)/1 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); text-decoration: none; white-space: nowrap; }
@@ -62,7 +48,6 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
 @media (max-width: 48rem) { .nav__link--wide { display: none; } .nav__links { gap: var(--space-md); } }
 @media (max-width: 30rem) { .nav__bar { gap: var(--space-sm); } .nav__links { gap: var(--space-sm); } .nav__mark { font-size: var(--text-md); } .nav__cta { padding: 0 var(--space-sm); } }
 
-/* hero: a coral field just taller than the head, so the lead capture shows on the first screen */
 .hero__field { display: flex; align-items: flex-end; min-height: max(19rem, 40dvh); padding-block: var(--space-2xl) var(--space-xl); background: var(--color-paper-3); }
 .hero__field > .container { width: 100%; }
 .hero__head { max-width: 11.475em; font-size: clamp(3rem, 7.4vw, 7.25rem); }
@@ -71,7 +56,6 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
 .hero__actions { grid-column: 8 / span 5; justify-self: end; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 @media (max-width: 60rem) { .hero__lead, .hero__actions { grid-column: 1 / -1; justify-self: start; } .hero__field { min-height: 0; padding-top: var(--space-3xl); } }
 
-/* work: the lead site pulled large over a coral plate, the other two beside it */
 .work { padding-block: var(--space-3xl) var(--section-gap); }
 .work__list { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-3xl); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
 .pull { grid-column: span 6; display: grid; gap: var(--space-md); align-content: start; }
@@ -95,12 +79,10 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
   .pull--lead .pull__shot::before { transform: translate(8px, 8px); }
 }
 
-/* statement: navy on the stock */
 .statement-band { padding-block: var(--space-2xl) var(--section-gap-s); }
 .statement { grid-column: 1 / span 10; max-width: 16.2em; font-size: var(--text-display-s); line-height: 0.98; }
 @media (max-width: 60rem) { .statement { grid-column: 1 / -1; } }
 
-/* experience: navy rows on the light coral screen */
 .xps { padding-block: var(--section-gap-s); background: var(--color-paper-2); }
 .xps__list { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--color-ink); }
 .xp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
@@ -114,7 +96,6 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
   .xp__period, .xp__who, .xp__what { grid-column: 1; }
 }
 
-/* contact: the address printed on a solid pink sheet */
 .contact { padding-block: var(--section-gap) var(--section-gap-s); }
 .contact__inner { align-items: end; row-gap: var(--space-2xl); }
 .contact__main { grid-column: 1 / span 8; }
@@ -133,6 +114,5 @@ h1 { line-height: 0.92; } h2 { line-height: 0.98; }
 @media (max-width: 60rem) { .contact__main, .contact__aside { grid-column: 1 / -1; } .contact__sheet { padding: var(--space-lg); } }
 @media (max-width: 40rem) { .contact__email { font-size: clamp(1.375rem, 6.6vw, 2rem); } }
 
-/* footer: a colophon, one line under a blue hairline */
 .footer { padding-block: var(--space-lg) var(--space-xl); }
 .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-md); border-top: 1.5px solid var(--color-ink); font-size: var(--text-sm); color: var(--color-ink-2); }

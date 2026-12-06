@@ -34,6 +34,7 @@ export default defineNuxtConfig({
       },
     ],
     vueI18n: './i18n.config.ts',
+    detectBrowserLanguage: false,
   },
 
   app: {

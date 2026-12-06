@@ -40,11 +40,10 @@ const { t, locale } = useI18n()
 const { data: projects } = await useAsyncData('projects', () => {
   return queryContent('projects').find()
 })
-const { data: experiences } = await useAsyncData(`experiences-${locale.value}`, () => {
-  return queryContent('experiences', locale.value).find()
-}, {
-  watch: [locale],
+const { data: allExperiences } = await useAsyncData('experiences', () => {
+  return queryContent('experiences').find()
 })
+const experiences = computed(() => (allExperiences.value || []).filter(e => e._path.startsWith(`/experiences/${locale.value}/`)))
 // A description may name a link as {Text}; `links` maps that text to its URL.
 function withLinks(text, links = {}) {
   return text.split(/\{([^}]+)\}/).map((part, i) => i % 2 ? { text: part, href: links[part] } : { text: part })
