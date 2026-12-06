@@ -20,38 +20,36 @@ const props = defineProps({
   link: String,
   alt: String,
   personal: Boolean,
-  open: Boolean,
+  lead: Boolean,
 })
 const { t } = useI18n()
 </script>
 
 <template>
-  <li class="work__item">
-    <details class="work__details" :open="props.open">
-      <summary class="work__row">
-        <span class="work__name"><slot name="name" /></span>
-        <NuxtLink target="_blank" :href="props.link" class="work__domain">
+  <li class="pull" :class="{ 'pull--lead': props.lead }">
+    <figure class="pull__shot">
+      <img
+        :src="props.screenshot || props.image"
+        :alt="props.alt"
+        width="2000"
+        height="1250"
+        :loading="props.lead ? 'eager' : 'lazy'"
+        :fetchpriority="props.lead ? 'high' : undefined"
+      >
+    </figure>
+    <div class="pull__caption">
+      <h3 class="pull__name">
+        <slot name="name" />
+      </h3>
+      <p class="pull__meta">
+        <NuxtLink target="_blank" :href="props.link" class="pull__domain">
           <slot name="linkText" />
         </NuxtLink>
-        <span class="work__kind">{{ props.personal ? t('personal') : t('client') }}</span>
-        <span class="work__toggle" aria-hidden="true" />
-      </summary>
-      <div class="work__case">
-        <div class="crop work__frame">
-          <figure class="work__shot" data-slot :data-alt="props.alt" data-kind="product">
-            <img
-              :src="props.screenshot || props.image"
-              :alt="props.alt"
-              width="2000"
-              height="1250"
-              loading="lazy"
-            >
-          </figure>
-        </div>
-        <NuxtLink target="_blank" :href="props.link" class="btn work__visit">
-          {{ t('see-project') }}
-        </NuxtLink>
-      </div>
-    </details>
+        <span class="pull__kind">{{ props.personal ? t('personal') : t('client') }}</span>
+      </p>
+      <NuxtLink v-if="props.lead" target="_blank" :href="props.link" class="btn pull__visit">
+        {{ t('see-project') }}
+      </NuxtLink>
+    </div>
   </li>
 </template>

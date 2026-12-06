@@ -42,7 +42,7 @@ const availableLocales = computed(() => {
         >
           {{ l.display }}
         </button>
-        <a href="#contact" class="btn btn--on-ink">{{ t('contact') }}</a>
+        <a href="#contact" class="btn nav__cta">{{ t('contact') }}</a>
       </nav>
     </div>
   </header>

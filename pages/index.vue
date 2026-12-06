@@ -1,7 +1,7 @@
 <i18n lang="json">
   {
     "en": {
-      "headline": "Hugo Torzuoli, senior frontend engineer.",
+      "headline": "Hugo Torzuoli, senior {word} engineer.",
       "introduction": "At {emphasis} since 2024, available for your frontend projects.",
       "see-work": "See the work",
       "contact": "Get in touch",
@@ -17,7 +17,7 @@
       "project-alt": "Home page of"
     },
     "fr": {
-      "headline": "Hugo Torzuoli, développeur frontend senior.",
+      "headline": "Hugo Torzuoli, développeur {word} senior.",
       "introduction": "Chez {emphasis} depuis 2024, disponible pour vos projets frontend.",
       "see-work": "Voir les réalisations",
       "contact": "Me contacter",
@@ -70,20 +70,26 @@ useHead({
 
 <template>
   <article class="page">
-    <section class="hero proof">
-      <div class="container grid12 hero__inner">
-        <div class="hero__copy">
-          <h1>{{ t('headline') }}</h1>
-          <i18n-t keypath="introduction" tag="p" class="lead hero__lead">
-            <template #emphasis>
-              <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -- inline, so no space lands before the comma -->
-              <NuxtLink target="_blank" href="https://directus.com">Directus</NuxtLink>
+    <section class="hero">
+      <div class="hero__field grained">
+        <div class="container">
+          <i18n-t keypath="headline" tag="h1" class="hero__head">
+            <template #word>
+              <span class="misreg" data-text="frontend">frontend</span>
             </template>
           </i18n-t>
-          <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary">{{ t('contact') }}</a>
-            <a href="#projects" class="btn">{{ t('see-work') }}</a>
-          </div>
+        </div>
+      </div>
+      <div class="container grid12 hero__foot">
+        <i18n-t keypath="introduction" tag="p" class="lead hero__lead">
+          <template #emphasis>
+            <!-- eslint-disable-next-line vue/singleline-html-element-content-newline -- inline, so no space lands before the comma -->
+            <NuxtLink target="_blank" href="https://directus.com">Directus</NuxtLink>
+          </template>
+        </i18n-t>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--primary">{{ t('contact') }}</a>
+          <a href="#projects" class="btn">{{ t('see-work') }}</a>
         </div>
       </div>
     </section>
@@ -95,13 +101,13 @@ useHead({
         </h2>
         <ul role="list" class="work__list">
           <AppProjectCard
-            v-for="project of projects"
+            v-for="(project, i) of projects"
             :key="project._id"
             :image="project.image"
             :screenshot="project.screenshot"
             :link="project.website.link"
             :personal="project.personal"
-            open
+            :lead="i === 0"
             :alt="`${t('project-alt')} ${project.name}`"
           >
             <template #name>
@@ -155,7 +161,7 @@ useHead({
           <h2 id="contact-title">
             {{ t('work-with-me') }}
           </h2>
-          <div class="crop contact__sheet">
+          <div class="contact__sheet">
             <p class="contact__email">
               torzuoli.hugo<wbr>@gmail.com
             </p>
